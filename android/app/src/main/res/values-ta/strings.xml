@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">உங்கள் நண்பர்கள் உங்களை எவ்வளவு நன்றாக அறிவார்கள்?</string>
+    <string name="channel_activity">வினாடி வினா செயல்பாடு</string>
+    <string name="channel_activity_desc">நண்பர்கள் உங்கள் வினாடி வினாவை முடிக்கும்போது</string>
+    <string name="channel_weekly">வாராந்திர தரவரிசை</string>
+    <string name="nav_home">முகப்பு</string>
+    <string name="nav_explore">ஆராய்</string>
+    <string name="nav_create">உருவாக்கு</string>
+    <string name="nav_leaderboard">தரவரிசை</string>
+    <string name="nav_profile">சுயவிவரம்</string>
+</resources>

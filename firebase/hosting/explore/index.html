@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Explore quizzes · FriendTrap</title>
+  <meta name="description" content="Play trending FriendTrap friendship quizzes — best friends, college, couples, family and more. No install needed.">
+  <meta name="theme-color" content="#7657F6">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/site.js"></script>
+  <script type="module" src="/js/explore.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="/" aria-label="FriendTrap home"><img src="/icons/icon.svg" width="32" height="32" alt=""> FriendTrap</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/explore/" aria-current="page">Explore</a>
+        <a class="btn btn--primary btn--sm" data-play-store="explore_header" href="#" rel="noopener">Get the app</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="explore-head">
+      <h1>Explore quizzes</h1>
+      <p>Think you know people? Prove it on these trending FriendTraps.</p>
+      <form class="search" role="search" id="search-form">
+        <label class="sr-only" for="search-input">Search quizzes</label>
+        <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span>
+        <input class="input" id="search-input" type="search" name="q" placeholder="Search quizzes" autocomplete="off" enterkeyhint="search" maxlength="40">
+        <button class="btn btn--primary btn--sm" type="submit">Search</button>
+      </form>
+      <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
+    </div>
+    <p id="results-status" class="sr-only" aria-live="polite"></p>
+    <div id="results" class="quiz-grid"></div>
+    <div id="state"></div>
+    <div class="load-more"><button class="btn btn--secondary" id="load-more" type="button" hidden>Load more</button></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__row">
+      <span>© <span data-year>2026</span> FriendTrap</span>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a data-support-email href="#">support</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

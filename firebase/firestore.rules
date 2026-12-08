@@ -1,0 +1,216 @@
+rules_version = '2';
+
+// FriendTrap Firestore security rules.
+// Principle: the server owns the truth. Everything is denied unless a rule below allows it.
+// Clients may write only: their drafts, their editable profile fields (displayName, photoUrl, bio),
+// their private settings, device tokens, block list, and the `read` flag on their notifications.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    function optString(data, key, maxLen) {
+      return !(key in data) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isHttpsUrlOrEmpty(v) {
+      return v == null || v == '' || (v is string && v.size() <= 2048 && v.matches('^https://.+'));
+    }
+
+    // A quiz document is readable by anyone when it is published and public/unlisted, or by its owner.
+    function quizReadable(quiz) {
+      return (quiz.status == 'published' && quiz.visibility in ['public', 'unlisted'])
+        || (signedIn() && quiz.ownerId == request.auth.uid);
+    }
+
+    // ---------- users ----------
+    match /users/{uid} {
+      allow read: if signedIn();
+      // Profiles are created by the createProfile function and deleted by deleteAccount.
+      allow create, delete: if false;
+      allow update: if isSelf(uid)
+        && changedKeys().hasOnly(['displayName', 'photoUrl', 'bio'])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.trim().size() >= 1
+        && request.resource.data.displayName.size() <= 40
+        && optString(request.resource.data, 'bio', 160)
+        && (!('photoUrl' in request.resource.data) || isHttpsUrlOrEmpty(request.resource.data.photoUrl));
+
+      match /private/{docId} {
+        allow read: if isSelf(uid) && docId == 'settings';
+        allow delete: if false;
+        allow create, update: if isSelf(uid) && docId == 'settings'
+          && request.resource.data.keys().hasOnly(
+            ['email', 'dateOfBirth', 'acceptedTermsAt', 'privacySettings', 'notificationSettings'])
+          && (!('privacySettings' in request.resource.data) || validPrivacy(request.resource.data.privacySettings))
+          && (!('notificationSettings' in request.resource.data)
+              || validNotificationSettings(request.resource.data.notificationSettings))
+          // acceptedTermsAt and email are written by createProfile; the client may not rewrite them.
+          && (resource == null
+              || (!('acceptedTermsAt' in changedKeys()) && !('email' in changedKeys())));
+      }
+
+      match /devices/{token} {
+        allow read, delete: if isSelf(uid);
+        allow create, update: if isSelf(uid)
+          && request.resource.data.keys().hasOnly(['token', 'platform', 'updatedAt'])
+          && request.resource.data.token == token
+          && token.size() <= 4096
+          && request.resource.data.platform in ['android', 'web', 'ios']
+          && request.resource.data.updatedAt is timestamp;
+      }
+
+      match /blocked/{blockedUid} {
+        allow read, delete: if isSelf(uid);
+        allow create, update: if isSelf(uid)
+          && blockedUid != uid
+          && request.resource.data.keys().hasOnly(['createdAt', 'displayName'])
+          && request.resource.data.createdAt is timestamp
+          && optString(request.resource.data, 'displayName', 40);
+      }
+    }
+
+    function validPrivacy(p) {
+      return p is map
+        && p.keys().hasOnly(['hideFromLeaderboards', 'showProfileOnQuizzes'])
+        && (!('hideFromLeaderboards' in p) || p.hideFromLeaderboards is bool)
+        && (!('showProfileOnQuizzes' in p) || p.showProfileOnQuizzes is bool);
+    }
+
+    function validNotificationSettings(n) {
+      return n is map
+        && n.keys().hasOnly(['quizCompleted', 'perfectScore', 'milestones', 'achievements', 'weeklyLeaderboard'])
+        && (!('quizCompleted' in n) || n.quizCompleted is bool)
+        && (!('perfectScore' in n) || n.perfectScore is bool)
+        && (!('milestones' in n) || n.milestones is bool)
+        && (!('achievements' in n) || n.achievements is bool)
+        && (!('weeklyLeaderboard' in n) || n.weeklyLeaderboard is bool);
+    }
+
+    // ---------- usernames (written only by createProfile; availability via checkUsername) ----------
+    match /usernames/{name} {
+      allow read, write: if false;
+    }
+
+    // ---------- drafts (owner-only, offline-friendly) ----------
+    function validDraft(d) {
+      return d.keys().hasOnly(['ownerId', 'title', 'description', 'coverImage', 'theme', 'category',
+                               'visibility', 'settings', 'templateId', 'questions', 'publishedQuizId',
+                               'updatedAt'])
+        && d.ownerId == request.auth.uid
+        && optString(d, 'title', 60)
+        && optString(d, 'description', 300)
+        && optString(d, 'coverImage', 2048)
+        && optString(d, 'theme', 40)
+        && optString(d, 'category', 40)
+        && optString(d, 'templateId', 64)
+        && (!('visibility' in d) || d.visibility in ['public', 'unlisted', 'private'])
+        && (!('settings' in d) || d.settings is map)
+        && (!('questions' in d) || (d.questions is list && d.questions.size() <= 50));
+    }
+
+    match /drafts/{draftId} {
+      allow read: if signedIn() && (resource == null || resource.data.ownerId == request.auth.uid);
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+      allow create: if signedIn()
+        && validDraft(request.resource.data)
+        && !('publishedQuizId' in request.resource.data);
+      allow update: if signedIn()
+        && resource.data.ownerId == request.auth.uid
+        && validDraft(request.resource.data)
+        // publishedQuizId is maintained by publishQuiz.
+        && !('publishedQuizId' in changedKeys());
+    }
+
+    // ---------- quizzes (server-written) ----------
+    match /quizzes/{quizId} {
+      allow read: if quizReadable(resource.data);
+      allow write: if false;
+
+      // The answer key (and private access key) never reaches a client.
+      match /secret/{docId} {
+        allow read, write: if false;
+      }
+
+      match /leaderboard/{participantUid} {
+        allow read: if quizReadable(get(/databases/$(database)/documents/quizzes/$(quizId)).data)
+          && (get(/databases/$(database)/documents/quizzes/$(quizId)).data.settings.showLeaderboard == true
+              || (signedIn()
+                  && get(/databases/$(database)/documents/quizzes/$(quizId)).data.ownerId == request.auth.uid));
+        allow write: if false;
+      }
+    }
+
+    // ---------- attempts ----------
+    // List queries must constrain ownerId == auth.uid (owner view, e.g. quizId == X && ownerId == uid)
+    // or participantId == auth.uid (My Attempts) so the rule is provable for every result.
+    match /quizAttempts/{attemptId} {
+      allow read: if signedIn()
+        && (resource.data.ownerId == request.auth.uid || resource.data.participantId == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /attemptStarts/{id} {
+      allow read, write: if false;
+    }
+
+    // ---------- global leaderboards & achievements ----------
+    match /leaderboards/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /achievements/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // ---------- notifications (client may only flip `read`) ----------
+    match /notifications/{id} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow update: if signedIn()
+        && resource.data.userId == request.auth.uid
+        && changedKeys().hasOnly(['read'])
+        && request.resource.data.read is bool;
+      allow create, delete: if false;
+    }
+
+    // ---------- moderation ----------
+    match /reports/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // ---------- content ----------
+    match /templates/{templateId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ---------- server-only ----------
+    match /rateLimits/{uid} {
+      allow read, write: if false;
+    }
+    match /stats/{id} {
+      allow read, write: if false;
+    }
+    match /purchases/{id} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English. Tamil lives in values-ta. UI copy is moving here screen by screen (see docs/SETUP.md, Localization). -->
+    <string name="app_name">FriendTrap</string>
+    <string name="tagline">How well do your friends really know you?</string>
+    <string name="channel_activity">Quiz activity</string>
+    <string name="channel_activity_desc">When friends complete your quizzes, perfect scores and milestones</string>
+    <string name="channel_weekly">Weekly leaderboard</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_leaderboard">Leaderboard</string>
+    <string name="nav_profile">Profile</string>
+</resources>

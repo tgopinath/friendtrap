@@ -1,0 +1,29 @@
+{
+  "name": "friendtrap-functions",
+  "private": true,
+  "description": "FriendTrap Cloud Functions (v2, TypeScript)",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:watch": "tsc -p tsconfig.json --watch",
+    "clean": "rm -rf lib",
+    "test:unit": "jest --config jest.unit.config.js",
+    "test:integration:run": "jest --config jest.integration.config.js --runInBand",
+    "serve": "npm run build && firebase emulators:start --only functions"
+  },
+  "dependencies": {
+    "@googleapis/androidpublisher": "^42.4.0",
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.10.0",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,1132 @@
+[
+ {
+  "id": "best-friend-test",
+  "title": "Best Friend Test",
+  "description": "The classic. Only a true bestie gets 10/10.",
+  "emoji": "🤝",
+  "category": "bestfriends",
+  "gradient": [
+   "#7657F6",
+   "#FF5C93"
+  ],
+  "questions": [
+   {
+    "text": "What is my favourite food?",
+    "category": "food",
+    "options": [
+     "Biryani",
+     "Pizza",
+     "Dosa",
+     "Noodles"
+    ]
+   },
+   {
+    "text": "Which city do I want to visit?",
+    "category": "travel",
+    "options": [
+     "Paris",
+     "Tokyo",
+     "Dubai",
+     "New York"
+    ]
+   },
+   {
+    "text": "What is my favourite movie genre?",
+    "category": "movies",
+    "options": [
+     "Comedy",
+     "Action",
+     "Horror",
+     "Romance"
+    ]
+   },
+   {
+    "text": "What is my biggest fear?",
+    "category": "personal",
+    "options": [
+     "Heights",
+     "Spiders",
+     "Darkness",
+     "Public speaking"
+    ]
+   },
+   {
+    "text": "What is my dream job?",
+    "category": "career",
+    "options": [
+     "Entrepreneur",
+     "Doctor",
+     "Artist",
+     "Software engineer"
+    ]
+   },
+   {
+    "text": "What is my favourite colour?",
+    "category": "favourites",
+    "options": [
+     "Black",
+     "Blue",
+     "Pink",
+     "Green"
+    ]
+   },
+   {
+    "text": "What do I do in my free time?",
+    "category": "hobbies",
+    "options": [
+     "Binge-watch shows",
+     "Play games",
+     "Read",
+     "Sleep"
+    ]
+   },
+   {
+    "text": "What makes me angry the fastest?",
+    "category": "personal",
+    "options": [
+     "Being ignored",
+     "Late replies",
+     "Hunger",
+     "Loud noise"
+    ]
+   },
+   {
+    "text": "Where is my favourite holiday destination?",
+    "category": "travel",
+    "options": [
+     "Goa",
+     "Ooty",
+     "Manali",
+     "Kerala"
+    ]
+   },
+   {
+    "text": "Which drink do I order most?",
+    "category": "food",
+    "options": [
+     "Filter coffee",
+     "Chai",
+     "Cold coffee",
+     "Juice"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "how-well-do-you-know-me",
+  "title": "How Well Do You Know Me?",
+  "description": "Ten questions. Zero excuses.",
+  "emoji": "🤔",
+  "category": "personality",
+  "gradient": [
+   "#FF5C93",
+   "#FFC857"
+  ],
+  "questions": [
+   {
+    "text": "Am I a morning person or a night owl?",
+    "category": "personal",
+    "options": [
+     "Early bird",
+     "Night owl",
+     "Depends on the day",
+     "Always sleepy"
+    ]
+   },
+   {
+    "text": "What would I do with ₹1 crore?",
+    "category": "personal",
+    "options": [
+     "Travel the world",
+     "Buy a house",
+     "Start a business",
+     "Save it all"
+    ]
+   },
+   {
+    "text": "Which superpower would I pick?",
+    "category": "fun",
+    "options": [
+     "Invisibility",
+     "Flying",
+     "Teleportation",
+     "Mind reading"
+    ]
+   },
+   {
+    "text": "What is my go-to comfort food?",
+    "category": "food",
+    "options": [
+     "Maggi",
+     "Curd rice",
+     "Ice cream",
+     "Chocolate"
+    ]
+   },
+   {
+    "text": "How do I react when I'm stressed?",
+    "category": "personal",
+    "options": [
+     "Go quiet",
+     "Eat a lot",
+     "Talk it out",
+     "Sleep"
+    ]
+   },
+   {
+    "text": "What kind of music do I play on repeat?",
+    "category": "music",
+    "options": [
+     "Tamil hits",
+     "Bollywood",
+     "K-pop",
+     "English pop"
+    ]
+   },
+   {
+    "text": "Which pet would I rather have?",
+    "category": "favourites",
+    "options": [
+     "Dog",
+     "Cat",
+     "Fish",
+     "No pets"
+    ]
+   },
+   {
+    "text": "What is my phone's battery usually at?",
+    "category": "fun",
+    "options": [
+     "Always 100%",
+     "Around 50%",
+     "Under 20%",
+     "Dead"
+    ]
+   },
+   {
+    "text": "What do I do first after waking up?",
+    "category": "personal",
+    "options": [
+     "Check phone",
+     "Brush teeth",
+     "Drink water",
+     "Snooze alarm"
+    ]
+   },
+   {
+    "text": "What is my favourite season?",
+    "category": "favourites",
+    "options": [
+     "Summer",
+     "Monsoon",
+     "Winter",
+     "Spring"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "childhood-memories",
+  "title": "Childhood Memories",
+  "description": "Were you there for the cartoon years?",
+  "emoji": "🧸",
+  "category": "family",
+  "gradient": [
+   "#FFC857",
+   "#FF8A5C"
+  ],
+  "questions": [
+   {
+    "text": "Which cartoon did I love as a kid?",
+    "category": "childhood",
+    "options": [
+     "Tom & Jerry",
+     "Doraemon",
+     "Shin-chan",
+     "Pokémon"
+    ]
+   },
+   {
+    "text": "What did I want to be when I grew up?",
+    "category": "childhood",
+    "options": [
+     "Pilot",
+     "Teacher",
+     "Cricketer",
+     "Actor"
+    ]
+   },
+   {
+    "text": "What was my favourite school subject?",
+    "category": "childhood",
+    "options": [
+     "Maths",
+     "Science",
+     "Art",
+     "PT period"
+    ]
+   },
+   {
+    "text": "Which game did I play the most?",
+    "category": "childhood",
+    "options": [
+     "Cricket",
+     "Hide and seek",
+     "Video games",
+     "Carrom"
+    ]
+   },
+   {
+    "text": "What snack did I always buy at school?",
+    "category": "childhood",
+    "options": [
+     "Chips",
+     "Candy",
+     "Samosa",
+     "Ice cream"
+    ]
+   },
+   {
+    "text": "Was I a naughty kid?",
+    "category": "childhood",
+    "options": [
+     "Very naughty",
+     "A little",
+     "Super innocent",
+     "Sneaky naughty"
+    ]
+   },
+   {
+    "text": "What did I fear as a child?",
+    "category": "childhood",
+    "options": [
+     "Ghosts",
+     "Injections",
+     "Exams",
+     "Dogs"
+    ]
+   },
+   {
+    "text": "Which festival did I enjoy most as a kid?",
+    "category": "childhood",
+    "options": [
+     "Diwali",
+     "Pongal",
+     "Christmas",
+     "Eid"
+    ]
+   },
+   {
+    "text": "Who was my childhood hero?",
+    "category": "childhood",
+    "options": [
+     "A cricketer",
+     "A superhero",
+     "A parent",
+     "A film star"
+    ]
+   },
+   {
+    "text": "Where did we go on family trips?",
+    "category": "childhood",
+    "options": [
+     "Hill station",
+     "Beach",
+     "Grandparents' place",
+     "Temples"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "my-favourite-things",
+  "title": "My Favourite Things",
+  "description": "Food, films, songs — pick my top ones.",
+  "emoji": "💖",
+  "category": "personality",
+  "gradient": [
+   "#7657F6",
+   "#22C58B"
+  ],
+  "questions": [
+   {
+    "text": "What is my favourite food?",
+    "category": "food",
+    "options": [
+     "Biryani",
+     "Parotta",
+     "Pizza",
+     "Idli"
+    ]
+   },
+   {
+    "text": "What is my favourite movie?",
+    "category": "movies",
+    "options": [
+     "A romance",
+     "A thriller",
+     "An animated film",
+     "A comedy"
+    ]
+   },
+   {
+    "text": "What is my favourite colour?",
+    "category": "favourites",
+    "options": [
+     "Purple",
+     "Red",
+     "White",
+     "Yellow"
+    ]
+   },
+   {
+    "text": "What is my favourite sport?",
+    "category": "sports",
+    "options": [
+     "Cricket",
+     "Football",
+     "Badminton",
+     "Chess"
+    ]
+   },
+   {
+    "text": "What is my favourite app?",
+    "category": "favourites",
+    "options": [
+     "Instagram",
+     "YouTube",
+     "WhatsApp",
+     "Spotify"
+    ]
+   },
+   {
+    "text": "What is my favourite dessert?",
+    "category": "food",
+    "options": [
+     "Gulab jamun",
+     "Brownie",
+     "Ice cream",
+     "Payasam"
+    ]
+   },
+   {
+    "text": "What is my favourite time of day?",
+    "category": "favourites",
+    "options": [
+     "Morning",
+     "Afternoon",
+     "Evening",
+     "Midnight"
+    ]
+   },
+   {
+    "text": "What is my favourite way to travel?",
+    "category": "travel",
+    "options": [
+     "Road trip",
+     "Train",
+     "Flight",
+     "Bike ride"
+    ]
+   },
+   {
+    "text": "What is my favourite weekend plan?",
+    "category": "hobbies",
+    "options": [
+     "Movie night",
+     "Hangout with friends",
+     "Stay home",
+     "Shopping"
+    ]
+   },
+   {
+    "text": "What is my favourite flower?",
+    "category": "favourites",
+    "options": [
+     "Rose",
+     "Jasmine",
+     "Sunflower",
+     "Lotus"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "personal-life",
+  "title": "Personal Life Quiz",
+  "description": "The deep cuts. Only for people who really pay attention.",
+  "emoji": "🌙",
+  "category": "personality",
+  "gradient": [
+   "#211B35",
+   "#7657F6"
+  ],
+  "questions": [
+   {
+    "text": "What is my biggest dream?",
+    "category": "personal",
+    "options": [
+     "Travel the world",
+     "Own a home",
+     "Be famous",
+     "Start a company"
+    ]
+   },
+   {
+    "text": "What am I most proud of?",
+    "category": "personal",
+    "options": [
+     "My studies",
+     "My family",
+     "My friends",
+     "My hobbies"
+    ]
+   },
+   {
+    "text": "What do I worry about most?",
+    "category": "personal",
+    "options": [
+     "Career",
+     "Money",
+     "Health",
+     "Relationships"
+    ]
+   },
+   {
+    "text": "Which word describes me best?",
+    "category": "personal",
+    "options": [
+     "Funny",
+     "Caring",
+     "Stubborn",
+     "Ambitious"
+    ]
+   },
+   {
+    "text": "What is my love language?",
+    "category": "personal",
+    "options": [
+     "Words",
+     "Gifts",
+     "Quality time",
+     "Acts of help"
+    ]
+   },
+   {
+    "text": "Introvert or extrovert?",
+    "category": "personal",
+    "options": [
+     "Introvert",
+     "Extrovert",
+     "Ambivert",
+     "Depends on the crowd"
+    ]
+   },
+   {
+    "text": "What habit do I want to break?",
+    "category": "personal",
+    "options": [
+     "Phone addiction",
+     "Procrastination",
+     "Junk food",
+     "Late nights"
+    ]
+   },
+   {
+    "text": "What would my dream house have?",
+    "category": "personal",
+    "options": [
+     "A pool",
+     "A big library",
+     "A garden",
+     "A home theatre"
+    ]
+   },
+   {
+    "text": "Which decade would I live in?",
+    "category": "personal",
+    "options": [
+     "The 80s",
+     "The 90s",
+     "The 2000s",
+     "The future"
+    ]
+   },
+   {
+    "text": "How do I like to celebrate my birthday?",
+    "category": "personal",
+    "options": [
+     "Big party",
+     "Small dinner",
+     "Trip",
+     "Ignore it"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "college-friends",
+  "title": "College Friends Challenge",
+  "description": "Canteen, bunks and last-minute exams.",
+  "emoji": "🎓",
+  "category": "college",
+  "gradient": [
+   "#22C58B",
+   "#7657F6"
+  ],
+  "questions": [
+   {
+    "text": "What do I order at the canteen?",
+    "category": "college",
+    "options": [
+     "Samosa",
+     "Puffs",
+     "Tea",
+     "Fried rice"
+    ]
+   },
+   {
+    "text": "Where would you find me during a free period?",
+    "category": "college",
+    "options": [
+     "Canteen",
+     "Library",
+     "Parking lot",
+     "Sleeping in class"
+    ]
+   },
+   {
+    "text": "How do I study for exams?",
+    "category": "college",
+    "options": [
+     "Night before",
+     "Weeks ahead",
+     "Group study",
+     "I don't"
+    ]
+   },
+   {
+    "text": "Which subject did I bunk the most?",
+    "category": "college",
+    "options": [
+     "Maths",
+     "Theory papers",
+     "Labs",
+     "Never bunked"
+    ]
+   },
+   {
+    "text": "What is my excuse for being late?",
+    "category": "college",
+    "options": [
+     "Traffic",
+     "Bus missed",
+     "Overslept",
+     "Just walking slowly"
+    ]
+   },
+   {
+    "text": "Who am I in the friend group?",
+    "category": "college",
+    "options": [
+     "The planner",
+     "The joker",
+     "The late one",
+     "The foodie"
+    ]
+   },
+   {
+    "text": "What was my college crush situation?",
+    "category": "college",
+    "options": [
+     "Secret crush",
+     "Openly in love",
+     "No time for that",
+     "Too many crushes"
+    ]
+   },
+   {
+    "text": "Which college event do I love?",
+    "category": "college",
+    "options": [
+     "Culturals",
+     "Sports day",
+     "Symposium",
+     "Farewell"
+    ]
+   },
+   {
+    "text": "What would I do after college?",
+    "category": "college",
+    "options": [
+     "Job",
+     "Higher studies",
+     "Business",
+     "Take a break"
+    ]
+   },
+   {
+    "text": "What's my phone wallpaper?",
+    "category": "fun",
+    "options": [
+     "Friends photo",
+     "Celebrity",
+     "Nature",
+     "Plain black"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "office-friends",
+  "title": "Office Friends Challenge",
+  "description": "Meetings, coffee breaks and Friday plans.",
+  "emoji": "💼",
+  "category": "funny",
+  "gradient": [
+   "#4A90E2",
+   "#7657F6"
+  ],
+  "questions": [
+   {
+    "text": "How do I take my office coffee?",
+    "category": "office",
+    "options": [
+     "Black",
+     "With sugar",
+     "Filter coffee",
+     "I drink tea"
+    ]
+   },
+   {
+    "text": "What do I do in long meetings?",
+    "category": "office",
+    "options": [
+     "Take notes",
+     "Doodle",
+     "Check phone",
+     "Actually listen"
+    ]
+   },
+   {
+    "text": "What time do I really reach office?",
+    "category": "office",
+    "options": [
+     "Early",
+     "On time",
+     "Slightly late",
+     "Whenever"
+    ]
+   },
+   {
+    "text": "What's my lunch style?",
+    "category": "office",
+    "options": [
+     "Home food",
+     "Canteen",
+     "Order in",
+     "Skip lunch"
+    ]
+   },
+   {
+    "text": "Which emoji do I overuse in chat?",
+    "category": "office",
+    "options": [
+     "😂",
+     "👍",
+     "🙏",
+     "🔥"
+    ]
+   },
+   {
+    "text": "What would I do on a surprise holiday?",
+    "category": "office",
+    "options": [
+     "Sleep",
+     "Travel",
+     "Binge-watch",
+     "Work anyway"
+    ]
+   },
+   {
+    "text": "How do I handle deadlines?",
+    "category": "office",
+    "options": [
+     "Done early",
+     "Last minute",
+     "Ask for extension",
+     "Panic"
+    ]
+   },
+   {
+    "text": "What's my favourite day of the week?",
+    "category": "office",
+    "options": [
+     "Monday",
+     "Wednesday",
+     "Friday",
+     "Saturday"
+    ]
+   },
+   {
+    "text": "What snack is on my desk?",
+    "category": "office",
+    "options": [
+     "Biscuits",
+     "Nuts",
+     "Chocolate",
+     "Nothing"
+    ]
+   },
+   {
+    "text": "What's my dream perk?",
+    "category": "office",
+    "options": [
+     "Work from home",
+     "Free food",
+     "Long vacation",
+     "Gym"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "couple-compatibility",
+  "title": "Couple Compatibility Fun Quiz",
+  "description": "How in sync are the two of you?",
+  "emoji": "💞",
+  "category": "couples",
+  "gradient": [
+   "#FF5C93",
+   "#FF8AB0"
+  ],
+  "questions": [
+   {
+    "text": "Where was our first outing?",
+    "category": "couples",
+    "options": [
+     "Cafe",
+     "Movie",
+     "Beach",
+     "Mall"
+    ]
+   },
+   {
+    "text": "What's my perfect date?",
+    "category": "couples",
+    "options": [
+     "Dinner",
+     "Long drive",
+     "Movie at home",
+     "Street food walk"
+    ]
+   },
+   {
+    "text": "What gift would I love most?",
+    "category": "couples",
+    "options": [
+     "Flowers",
+     "Gadget",
+     "Handwritten letter",
+     "Surprise trip"
+    ]
+   },
+   {
+    "text": "Which song reminds me of us?",
+    "category": "couples",
+    "options": [
+     "A Tamil melody",
+     "A Bollywood hit",
+     "An English song",
+     "No song yet"
+    ]
+   },
+   {
+    "text": "What annoys me the most?",
+    "category": "couples",
+    "options": [
+     "Late replies",
+     "Forgetting dates",
+     "Being on the phone",
+     "Cancelling plans"
+    ]
+   },
+   {
+    "text": "How do I say sorry?",
+    "category": "couples",
+    "options": [
+     "Food",
+     "Gifts",
+     "Words",
+     "Pretend nothing happened"
+    ]
+   },
+   {
+    "text": "What's my favourite thing about you?",
+    "category": "couples",
+    "options": [
+     "Your smile",
+     "Your humour",
+     "Your care",
+     "Your patience"
+    ]
+   },
+   {
+    "text": "Where would I go for a honeymoon?",
+    "category": "couples",
+    "options": [
+     "Maldives",
+     "Switzerland",
+     "Bali",
+     "Kashmir"
+    ]
+   },
+   {
+    "text": "Who said 'I love you' first?",
+    "category": "couples",
+    "options": [
+     "Me",
+     "You",
+     "Same time",
+     "Still waiting"
+    ]
+   },
+   {
+    "text": "What would I cook for you?",
+    "category": "couples",
+    "options": [
+     "Maggi",
+     "Biryani",
+     "Dessert",
+     "I'd order in"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "family-quiz",
+  "title": "Family Quiz",
+  "description": "For the people who've known you forever.",
+  "emoji": "🏠",
+  "category": "family",
+  "gradient": [
+   "#FFC857",
+   "#22C58B"
+  ],
+  "questions": [
+   {
+    "text": "Who am I closest to in the family?",
+    "category": "family",
+    "options": [
+     "Mom",
+     "Dad",
+     "Siblings",
+     "Grandparents"
+    ]
+   },
+   {
+    "text": "What's my role in family gatherings?",
+    "category": "family",
+    "options": [
+     "The entertainer",
+     "The helper",
+     "On the phone",
+     "The eater"
+    ]
+   },
+   {
+    "text": "Which home-cooked dish do I love most?",
+    "category": "family",
+    "options": [
+     "Sambar",
+     "Rasam",
+     "Chicken curry",
+     "Kesari"
+    ]
+   },
+   {
+    "text": "What do I get scolded for the most?",
+    "category": "family",
+    "options": [
+     "Phone",
+     "Sleeping late",
+     "Messy room",
+     "Food"
+    ]
+   },
+   {
+    "text": "Which family tradition do I love?",
+    "category": "family",
+    "options": [
+     "Festival cooking",
+     "Temple visits",
+     "Family trips",
+     "Movie nights"
+    ]
+   },
+   {
+    "text": "What chore do I avoid?",
+    "category": "family",
+    "options": [
+     "Dishes",
+     "Laundry",
+     "Cleaning",
+     "Shopping"
+    ]
+   },
+   {
+    "text": "How do I spend Sundays at home?",
+    "category": "family",
+    "options": [
+     "Sleep till noon",
+     "TV",
+     "Out with friends",
+     "Helping at home"
+    ]
+   },
+   {
+    "text": "What nickname does the family call me?",
+    "category": "family",
+    "options": [
+     "A cute one",
+     "A funny one",
+     "A short form",
+     "Just my name"
+    ]
+   },
+   {
+    "text": "Which family member am I most like?",
+    "category": "family",
+    "options": [
+     "Mom",
+     "Dad",
+     "A grandparent",
+     "Nobody"
+    ]
+   },
+   {
+    "text": "What would I cook for a family dinner?",
+    "category": "family",
+    "options": [
+     "Fried rice",
+     "Omelette",
+     "Pasta",
+     "I would order"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ultimate-bff",
+  "title": "Ultimate BFF Challenge",
+  "description": "Hard mode. Only the true BFF survives.",
+  "emoji": "🏆",
+  "category": "bestfriends",
+  "gradient": [
+   "#FFC857",
+   "#7657F6"
+  ],
+  "questions": [
+   {
+    "text": "What's the most embarrassing thing I've done?",
+    "category": "bff",
+    "options": [
+     "Tripped in public",
+     "Wrong text sent",
+     "Fell asleep in class",
+     "Sang off-key on stage"
+    ]
+   },
+   {
+    "text": "What would I never eat?",
+    "category": "bff",
+    "options": [
+     "Bitter gourd",
+     "Mushrooms",
+     "Seafood",
+     "Brinjal"
+    ]
+   },
+   {
+    "text": "What is my hidden talent?",
+    "category": "bff",
+    "options": [
+     "Singing",
+     "Drawing",
+     "Mimicry",
+     "Cooking"
+    ]
+   },
+   {
+    "text": "Which celebrity do I admire?",
+    "category": "bff",
+    "options": [
+     "An actor",
+     "A cricketer",
+     "A singer",
+     "An entrepreneur"
+    ]
+   },
+   {
+    "text": "What's my favourite inside joke with you?",
+    "category": "bff",
+    "options": [
+     "A nickname",
+     "A trip story",
+     "A school memory",
+     "A meme"
+    ]
+   },
+   {
+    "text": "What would I do if I won a lottery?",
+    "category": "bff",
+    "options": [
+     "Treat my friends",
+     "Quit studies/job",
+     "Travel",
+     "Invest"
+    ]
+   },
+   {
+    "text": "What's my weirdest habit?",
+    "category": "bff",
+    "options": [
+     "Talking to myself",
+     "Biting nails",
+     "Smelling books",
+     "Overthinking"
+    ]
+   },
+   {
+    "text": "Which place do we always end up at?",
+    "category": "bff",
+    "options": [
+     "Tea shop",
+     "Beach",
+     "Mall",
+     "Someone's house"
+    ]
+   },
+   {
+    "text": "How do I text?",
+    "category": "bff",
+    "options": [
+     "Long paragraphs",
+     "Voice notes",
+     "Only emojis",
+     "Seen, no reply"
+    ]
+   },
+   {
+    "text": "What would my last meal be?",
+    "category": "bff",
+    "options": [
+     "Biryani",
+     "Pizza",
+     "Mom's food",
+     "Ice cream"
+    ]
+   }
+  ]
+ }
+]

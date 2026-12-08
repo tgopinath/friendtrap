@@ -1,0 +1,5 @@
+-keepattributes *Annotation*, InnerClasses, Signature
+-keepclassmembers class com.gopinath.friendtrap.**$$serializer { *; }
+-keep,includedescriptorclasses class com.gopinath.friendtrap.**$$serializer { *; }
+-keepclasseswithmembers class com.gopinath.friendtrap.** { kotlinx.serialization.KSerializer serializer(...); }
+-keep class com.gopinath.friendtrap.data.dto.** { *; }
