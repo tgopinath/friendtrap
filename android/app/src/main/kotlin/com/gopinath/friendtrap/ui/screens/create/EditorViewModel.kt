@@ -1,6 +1,5 @@
 package com.gopinath.friendtrap.ui.screens.create
 
-import android.app.Activity
 import android.net.Uri
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -34,8 +33,6 @@ data class EditorUi(
     val publishing: Boolean = false,
     val published: PublishOutcome? = null,
     val message: String? = null,
-    val unlockedThemes: Set<String> = emptySet(),
-    val rewardedAvailable: Boolean = false,
     val bank: List<TemplateQuestion> = emptyList(),
 )
 
@@ -48,7 +45,6 @@ class EditorViewModel @Inject constructor(
     private val users: UserRepository,
     private val sessions: SessionRepository,
     private val prefs: PreferencesRepository,
-    private val ads: AdsManager,
     private val analytics: Analytics,
 ) : ViewModel() {
     private val route = handle.toRoute<Editor>()
@@ -67,12 +63,11 @@ class EditorViewModel @Inject constructor(
             var locked = false
             draft.publishedQuizId?.let { qid -> locked = !AccessControl.canEditQuestions(quizzes.quiz(qid).first()?.stats?.totalAttempts ?: 0) }
             _ui.update { it.copy(loading = false, draft = draft, plan = sessions.session.value.plan, questionsLocked = locked,
-                expanded = if (draft.questions.size <= 1) 0 else null, bank = templates.questionBank(), rewardedAvailable = ads.rewardedAvailable) }
+                expanded = if (draft.questions.size <= 1) 0 else null, bank = templates.questionBank()) }
             quizzes.saveDraft(draft)
             prefs.recordFirstAction("create")
             if (prefs.firstAction() == "attempt") analytics.participantToCreator()
         }
-        viewModelScope.launch { prefs.rewardedThemes.collect { set -> _ui.update { it.copy(unlockedThemes = set) } } }
         // Autosave: debounced so typing doesn't write on every keystroke.
         viewModelScope.launch { _ui.map { it.draft }.filterNotNull().distinctUntilChanged().drop(1).debounce(700).collect { quizzes.saveDraft(it) } }
         viewModelScope.launch { sessions.session.collect { s -> _ui.update { it.copy(plan = s.plan) } } }
@@ -106,20 +101,12 @@ class EditorViewModel @Inject constructor(
 
     fun isThemeUsable(t: QuizTheme): Boolean {
         val s = _ui.value
-        return !t.premium || s.plan == Plan.PREMIUM || "${s.draft?.id}:${t.key}" in s.unlockedThemes
+        return !t.premium || s.plan == Plan.PREMIUM
     }
 
     fun theme(t: QuizTheme) {
         if (!isThemeUsable(t)) { _ui.update { it.copy(message = "${t.label} is a Premium theme.") }; return }
         edit { it.copy(theme = t) }
-    }
-
-    /** Rewarded ad: unlock one premium theme for this quiz. */
-    fun unlockThemeWithAd(activity: Activity, t: QuizTheme) {
-        val id = _ui.value.draft?.id ?: return
-        val shown = ads.showRewarded(activity) { viewModelScope.launch { prefs.unlockTheme(id, t.key); edit { it.copy(theme = t) } } }
-        if (!shown) _ui.update { it.copy(message = "No video available right now. Try again in a minute.") }
-        _ui.update { it.copy(rewardedAvailable = ads.rewardedAvailable) }
     }
 
     fun cover(uri: Uri) = viewModelScope.launch {

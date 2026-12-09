@@ -23,8 +23,6 @@ crashlyticsPlugin = "3.0.8"
 credentials = "1.6.0"
 googleId = "1.2.1"
 billing = "9.1.0"
-playServicesAds = "25.5.0"
-ump = "4.0.0"
 coil = "3.3.0"
 zxing = "3.5.4"
 junit = "4.13.2"
@@ -77,8 +75,6 @@ androidx-credentials = { module = "androidx.credentials:credentials", version.re
 androidx-credentials-play-services = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentials" }
 googleid = { module = "com.google.android.libraries.identity.googleid:googleid", version.ref = "googleId" }
 billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "billing" }
-play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "playServicesAds" }
-ump = { module = "com.google.android.ump:user-messaging-platform", version.ref = "ump" }
 coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
 coil-network = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }

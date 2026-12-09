@@ -27,7 +27,6 @@ data class HomeUi(
     val activity: List<NotificationItem> = emptyList(),
     val unread: Int = 0,
     val streak: Int = 0,
-    val adsReady: Boolean = false,
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -38,10 +37,7 @@ class HomeViewModel @Inject constructor(
     attempts: AttemptRepository,
     engagement: EngagementRepository,
     templates: TemplateRepository,
-    ads: AdsManager,
 ) : ViewModel() {
-    val bannerUnit = ads.bannerUnitId
-
     fun share(q: PublishedQuiz, onUrl: (String) -> Unit) = viewModelScope.launch {
         onUrl(quizzes.shareUrl(q, com.gopinath.friendtrap.BuildConfig.LINK_HOST, sessions.session.value.uid)); quizzes.recordShare(q.id, "whatsapp")
     }
@@ -60,7 +56,7 @@ class HomeViewModel @Inject constructor(
 
     private val templateFlow = flow { emit(templates.all()) }
 
-    val ui: StateFlow<HomeUi> = combine(sessions.session, myQuizzes, champions, activity, combine(templateFlow, ads.ready) { t, r -> t to r }) { s, qs, champs, acts, (tpl, adsReady) ->
+    val ui: StateFlow<HomeUi> = combine(sessions.session, myQuizzes, champions, activity, templateFlow) { s, qs, champs, acts, tpl ->
         val published = qs.filter { it.status != QuizStatus.REMOVED }
         val total = published.sumOf { it.stats.totalAttempts }
         val avg = if (total == 0) 0 else (published.sumOf { it.stats.averageScore * it.stats.totalAttempts } / total).toInt()
@@ -69,7 +65,6 @@ class HomeViewModel @Inject constructor(
             stats = HomeStats(total, s.profile?.stats?.totalParticipants ?: total, published.maxOfOrNull { it.stats.highestScore } ?: 0, avg),
             champions = champs, templates = tpl.take(6), activity = acts.take(5), unread = acts.count { !it.read },
             streak = s.profile?.streak?.let { StreakCalculator.visible(it, LocalDate.now(ZoneId.of("Asia/Kolkata"))) } ?: 0,
-            adsReady = adsReady && !s.isPremium,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), HomeUi())
 }

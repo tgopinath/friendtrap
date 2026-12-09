@@ -1,6 +1,5 @@
 package com.gopinath.friendtrap.ui.screens.play
 
-import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
@@ -40,12 +39,11 @@ private val labels = listOf("A", "B", "C", "D")
 fun PlayScreen(n: Navigator, vm: PlayViewModel = hiltViewModel()) {
     val ui by vm.ui.collectAsState()
     val snackbar = remember { SnackbarHostState() }
-    val activity = LocalContext.current as? Activity
     var confirmExit by remember { mutableStateOf(false) }
     LaunchedEffect(ui.message) { ui.message?.let { snackbar.showSnackbar(it); vm.consumeMessage() } }
 
     val inProgress = ui.phase == PlayPhase.QUESTION && !ui.ownerPreview && ui.answers.isNotEmpty()
-    fun exit() { if (inProgress) confirmExit = true else vm.leave(activity) { n.back() } }
+    fun exit() { if (inProgress) confirmExit = true else vm.leave { n.back() } }
     BackHandler { exit() }
 
     FtScreen(
@@ -66,7 +64,7 @@ fun PlayScreen(n: Navigator, vm: PlayViewModel = hiltViewModel()) {
                     PlayPhase.SUBMITTING -> Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                         CircularProgressIndicator(); Spacer(Modifier.height(16.dp)); Text("Calculating your friendship score…", style = MaterialTheme.typography.titleMedium)
                     }
-                    PlayPhase.RESULT -> Result(ui, n, vm, activity)
+                    PlayPhase.RESULT -> Result(ui, n, vm)
                 }
             }
         }
@@ -176,7 +174,7 @@ private fun Question(ui: PlayUi, vm: PlayViewModel) {
 
 
 @Composable
-private fun Result(ui: PlayUi, n: Navigator, vm: PlayViewModel, activity: Activity?) {
+private fun Result(ui: PlayUi, n: Navigator, vm: PlayViewModel) {
     val r = ui.result ?: return
     val q = ui.quiz
     val context = LocalContext.current
@@ -241,12 +239,12 @@ private fun Result(ui: PlayUi, n: Navigator, vm: PlayViewModel, activity: Activi
             Text("Your turn! 😏", style = MaterialTheme.typography.headlineSmall, color = Color.White)
             Text("Make a FriendTrap about you and see who knows you best.", style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.92f))
             Spacer(Modifier.height(12.dp))
-            Button(onClick = { vm.leave(activity) { if (ui.isRegistered) n.to(Editor()) else n.to(Auth("Create your own quiz. It's free.")) } },
+            Button(onClick = { vm.leave { if (ui.isRegistered) n.to(Editor()) else n.to(Auth("Create your own quiz. It's free.")) } },
                 colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = MaterialTheme.colorScheme.secondary), shape = RoundedCornerShape(16.dp)) {
                 Text("Create your own quiz", style = MaterialTheme.typography.labelLarge)
             }
         }
-        TextButton(onClick = { vm.leave(activity) { n.replaceAll(Main) } }, Modifier.align(Alignment.CenterHorizontally)) { Text("Try another quiz") }
+        TextButton(onClick = { vm.leave { n.replaceAll(Main) } }, Modifier.align(Alignment.CenterHorizontally)) { Text("Try another quiz") }
     }
 }
 

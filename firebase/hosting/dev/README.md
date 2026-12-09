@@ -33,12 +33,12 @@ On the Hosting emulator port the project config comes from `/__/firebase/init.js
 
 Open:
 
-- `http://localhost:5000/` — landing page
-- `http://localhost:5000/explore/` — public quizzes
-- `http://localhost:5000/play/?s=<slug>` — play a quiz without the `quizPage` function
+- `http://localhost:5050/` — landing page
+- `http://localhost:5050/explore/` — public quizzes
+- `http://localhost:5050/play/?s=<slug>` — play a quiz without the `quizPage` function
   (also `&k=<accessKey>` for private quizzes, `&vs=<attemptId>` for Versus mode, `&ref=<uid>`)
-- `http://localhost:5000/q/<slug>` — the real link, rendered by the `quizPage` function
-- `http://localhost:5000/admin/` — admin dashboard
+- `http://localhost:5050/q/<slug>` — the real link, rendered by the `quizPage` function
+- `http://localhost:5050/admin/` — admin dashboard
 
 ### Getting a slug to play
 
@@ -94,3 +94,8 @@ must not ignore it (use an explicit ignore list such as `["firebase.json", "**/n
 
 `playStoreUrl`, `appPackage`, `recaptchaSiteKey` (empty = App Check off on the web), `supportEmail`
 (placeholder shown on Terms/Privacy/footer), SDK version, functions region, emulator ports.
+
+## Local test accounts (Auth emulator only)
+| Role | Email | Password |
+|---|---|---|
+| Quiz owner (Android run-through) | owner@friendtrap.test | ftOwner#2026 |

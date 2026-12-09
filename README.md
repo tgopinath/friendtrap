@@ -23,7 +23,7 @@ cd firebase && npm install && npm --prefix functions install
 node scripts/seed-templates.mjs            # in a second terminal, with FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
 ```
 
-Web: open `http://localhost:5000` (landing), `/explore/`, `/admin/`, and `/q/<slug>` for a quiz.
+Web: open `http://localhost:5050` (landing), `/explore/`, `/admin/`, and `/q/<slug>` for a quiz.
 
 Android: build and run on an emulator. Without `android/app/google-services.json` the app automatically talks to the
 local emulators at `10.0.2.2`.
@@ -45,7 +45,7 @@ cd firebase && npm test                      # functions unit, security rules, e
 shared/            templates.json, categories.json (run shared/sync.sh after editing)
 android/core/domain        pure Kotlin models + business rules (mirrors functions/src/domain)
 android/core/designsystem  theme (Plus Jakarta Sans, light/dark) + reusable components
-android/app                screens, view models, repositories, Firebase/Billing/AdMob/FCM
+android/app                screens, view models, repositories, Firebase/Billing/FCM
 firebase/functions         callables, quizPage SSR, triggers, schedulers
 firebase/hosting           web play app, landing, explore, admin, assetlinks.json
 firebase/tests             security-rules tests

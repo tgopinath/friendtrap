@@ -20,7 +20,7 @@ enum class Plan(val key: String) {
     companion object { fun from(key: String?) = if (key == "premium") PREMIUM else FREE }
 }
 
-/** Quiz look. Premium themes need the premium plan (or a rewarded-ad unlock for one quiz). */
+/** Quiz look. Premium themes need the premium plan. */
 enum class QuizTheme(val key: String, val label: String, val premium: Boolean) {
     GRAPE("grape", "Grape Pop", false),
     SUNSET("sunset", "Sunset", false),

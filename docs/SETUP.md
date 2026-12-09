@@ -25,16 +25,12 @@ This guide covers moving to a real Firebase project and Google Play.
    friendtrap.googleWebClientId=<OAuth web client id from Firebase Auth → Google>
    friendtrap.linkHost=<project-id>.web.app        # or your custom domain
    friendtrap.supportEmail=<support address>
-   friendtrap.admobAppId=ca-app-pub-...~...
-   friendtrap.admobBannerId=ca-app-pub-.../...
-   friendtrap.admobInterstitialId=ca-app-pub-.../...
-   friendtrap.admobRewardedId=ca-app-pub-.../...
    release.storeFile=/path/to/release.jks
    release.storePassword=...
    release.keyAlias=...
    release.keyPassword=...
    ```
-   Debug builds always use Google's AdMob test ids. The Google button is hidden until `googleWebClientId` is set.
+   The Google button is hidden until `googleWebClientId` is set.
 4. Physical device against emulators: set `friendtrap.emulatorHost=<your Mac's LAN IP>` and start the emulators with
    `--host 0.0.0.0` (see `firebase.json`).
 
@@ -67,11 +63,10 @@ node scripts/grant-admin.mjs you@example.com   # admin dashboard access; the use
 ## 7. Google Play release
 1. Create subscriptions `friendtrap_premium_monthly` (₹49/month) and `friendtrap_premium_yearly` (₹399/year), each
    with one base plan.
-2. Create AdMob app + ad units (banner, interstitial, rewarded); configure the UMP consent message in AdMob → Privacy & messaging.
-3. `cd android && ./gradlew bundleRelease` → upload `app/build/outputs/bundle/release/app-release.aab` to internal testing.
-4. Data safety form: email (account), name/photo (profile), quiz content, app interactions; no contacts, no location.
+2. `cd android && ./gradlew bundleRelease` → upload `app/build/outputs/bundle/release/app-release.aab` to internal testing.
+3. Data safety form: email (account), name/photo (profile), quiz content, app interactions; no contacts, no location.
    Deletion: in-app Settings → Delete account (calls `deleteAccount`).
-5. Content rating: user-generated content with reporting and moderation (Explore → Report, admin Reports queue).
+4. Content rating: user-generated content with reporting and moderation (Explore → Report, admin Reports queue).
 
 ## 8. Localization
 English is the default; `values-ta/strings.xml` and `locales_config.xml` are in place for Tamil. Navigation labels and
