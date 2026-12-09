@@ -45,7 +45,7 @@ class PremiumViewModel @Inject constructor(private val billing: BillingRepositor
 
 private val perks = listOf(
     "♾️" to "Unlimited active quizzes", "🎨" to "Premium themes & custom backgrounds", "📊" to "Advanced analytics",
-    "⚔️" to "Detailed friendship comparisons", "🖼️" to "Custom result cards", "🚫" to "No ads", "🏅" to "Exclusive achievements",
+    "⚔️" to "Detailed friendship comparisons", "🖼️" to "Custom result cards", "🏅" to "Exclusive achievements",
 )
 
 @Composable
@@ -61,7 +61,7 @@ fun PremiumScreen(n: Navigator, vm: PremiumViewModel = hiltViewModel()) {
         Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             GradientCard(Ft.colors.heroGradient, Modifier.fillMaxWidth()) {
                 Text("✨ Premium", style = MaterialTheme.typography.headlineMedium, color = Color.White)
-                Text("More quizzes, prettier themes, zero ads.", style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.9f))
+                Text("More quizzes, prettier themes, deeper insights.", style = MaterialTheme.typography.bodyLarge, color = Color.White.copy(alpha = 0.9f))
             }
             if (session.isPremium) FtCard(Modifier.fillMaxWidth()) { Text("You're Premium. Thank you! 💜", style = MaterialTheme.typography.titleMedium) }
             FtCard(Modifier.fillMaxWidth()) {

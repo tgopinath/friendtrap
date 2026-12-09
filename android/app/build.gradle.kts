@@ -46,20 +46,11 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            // Google's published AdMob test ids.
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
-            buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-3940256099942544/9214589741\"")
-            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
-            buildConfigField("String", "ADMOB_REWARDED_ID", "\"ca-app-pub-3940256099942544/5224354917\"")
         }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            manifestPlaceholders["admobAppId"] = prop("friendtrap.admobAppId", "ca-app-pub-3940256099942544~3347511713")
-            buildConfigField("String", "ADMOB_BANNER_ID", "\"${prop("friendtrap.admobBannerId")}\"")
-            buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${prop("friendtrap.admobInterstitialId")}\"")
-            buildConfigField("String", "ADMOB_REWARDED_ID", "\"${prop("friendtrap.admobRewardedId")}\"")
             val store = prop("release.storeFile")
             if (store.isNotBlank()) {
                 signingConfig = signingConfigs.create("release") {
@@ -125,8 +116,6 @@ dependencies {
     implementation(libs.androidx.credentials.play.services)
     implementation(libs.googleid)
     implementation(libs.billing.ktx)
-    implementation(libs.play.services.ads)
-    implementation(libs.ump)
     implementation(libs.zxing.core)
 
     testImplementation(libs.junit)

@@ -183,10 +183,7 @@ admin dashboard.
 ## 6. Monetization
 - Google Play Billing: subscriptions `friendtrap_premium_monthly` (₹49) and `friendtrap_premium_yearly` (₹399).
   The app never trusts itself: `verifyPurchase` checks the token with the Play Developer API and sets `users.plan`.
-- AdMob (test ids in debug): banners on Home and Explore only; an interstitial at most once per 3 minutes, only when
-  leaving a Results screen *after* the result was displayed; rewarded ad unlocks one premium theme for a quiz.
-  Never during a question, answer selection, submission, or before a result. Premium removes ads.
-- UMP consent form before ads load.
+- No ads anywhere.
 
 ## 7. Security summary
 - Firestore rules: deny by default; explicit per-collection rules above; field-level update allow-lists.
@@ -202,7 +199,7 @@ admin dashboard.
 friendtrap/
   README.md                 overview, quick start
   docs/ARCHITECTURE.md      this file
-  docs/SETUP.md             Firebase + Android + Play + AdMob setup, deployment
+  docs/SETUP.md             Firebase + Android + Play setup, deployment
   shared/                   templates.json, categories.json, sync.sh
   android/
     app/                    UI (screens, navigation), data (repositories), di, services

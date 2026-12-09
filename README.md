@@ -45,7 +45,7 @@ cd firebase && npm test                      # functions unit, security rules, e
 shared/            templates.json, categories.json (run shared/sync.sh after editing)
 android/core/domain        pure Kotlin models + business rules (mirrors functions/src/domain)
 android/core/designsystem  theme (Plus Jakarta Sans, light/dark) + reusable components
-android/app                screens, view models, repositories, Firebase/Billing/AdMob/FCM
+android/app                screens, view models, repositories, Firebase/Billing/FCM
 firebase/functions         callables, quizPage SSR, triggers, schedulers
 firebase/hosting           web play app, landing, explore, admin, assetlinks.json
 firebase/tests             security-rules tests

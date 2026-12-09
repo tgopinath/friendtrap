@@ -25,7 +25,6 @@ import com.gopinath.friendtrap.designsystem.theme.Ft
 import com.gopinath.friendtrap.designsystem.theme.QuizThemeBrushes
 import com.gopinath.friendtrap.domain.model.PublishedQuiz
 import com.gopinath.friendtrap.domain.rules.ShareLinks
-import com.gopinath.friendtrap.ui.common.AdBanner
 import com.gopinath.friendtrap.ui.common.Format
 import com.gopinath.friendtrap.ui.common.ShareChannel
 import com.gopinath.friendtrap.ui.common.Sharing
@@ -92,7 +91,6 @@ fun HomeScreen(n: Navigator, onTab: (Any) -> Unit, vm: HomeViewModel = hiltViewM
                 }
             }
         }
-        item { AdBanner(vm.bannerUnit, ui.adsReady, Modifier.padding(horizontal = 20.dp)) }
         item {
             Column(Modifier.padding(vertical = 8.dp)) {
                 SectionHeader("Trending Challenges", Modifier.padding(horizontal = 20.dp), action = "All templates", onAction = { if (s?.isRegistered == true) n.to(Templates) else n.to(Auth()) })

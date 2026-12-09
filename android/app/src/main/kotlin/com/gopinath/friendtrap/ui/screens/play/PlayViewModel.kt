@@ -1,6 +1,5 @@
 package com.gopinath.friendtrap.ui.screens.play
 
-import android.app.Activity
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -52,7 +51,6 @@ class PlayViewModel @Inject constructor(
     private val attempts: AttemptRepository,
     private val engagement: EngagementRepository,
     private val prefs: PreferencesRepository,
-    private val ads: AdsManager,
     private val analytics: Analytics,
 ) : ViewModel() {
     val route = handle.toRoute<Play>()
@@ -187,9 +185,5 @@ class PlayViewModel @Inject constructor(
         engagement.quizLeaderboard(q.id, 10).onSuccess { b -> _ui.update { it.copy(board = b) } }
     }
 
-    /** Natural break: only after the result has been displayed. */
-    fun leave(activity: Activity?, then: () -> Unit) = viewModelScope.launch {
-        if (activity != null && _ui.value.phase == PlayPhase.RESULT) ads.maybeShowInterstitialAfterResult(activity, sessions.session.value.isPremium)
-        then()
-    }
+    fun leave(then: () -> Unit) = then()
 }

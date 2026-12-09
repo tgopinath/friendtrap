@@ -26,16 +26,13 @@ import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
 import com.google.firebase.firestore.DocumentSnapshot
 import com.gopinath.friendtrap.BuildConfig
-import com.gopinath.friendtrap.data.AdsManager
 import com.gopinath.friendtrap.data.QuizRepository
-import com.gopinath.friendtrap.data.SessionRepository
 import com.gopinath.friendtrap.designsystem.components.*
 import com.gopinath.friendtrap.designsystem.theme.Ft
 import com.gopinath.friendtrap.designsystem.theme.QuizThemeBrushes
 import com.gopinath.friendtrap.domain.model.PublishedQuiz
 import com.gopinath.friendtrap.domain.model.QuizCategory
 import com.gopinath.friendtrap.domain.rules.ShareLinks
-import com.gopinath.friendtrap.ui.common.AdBanner
 import com.gopinath.friendtrap.ui.common.ShareChannel
 import com.gopinath.friendtrap.ui.common.Sharing
 import com.gopinath.friendtrap.ui.navigation.Navigator
@@ -52,10 +49,8 @@ data class ExploreUi(
 )
 
 @HiltViewModel
-class ExploreViewModel @Inject constructor(private val quizzes: QuizRepository, sessions: SessionRepository, ads: AdsManager) : ViewModel() {
+class ExploreViewModel @Inject constructor(private val quizzes: QuizRepository) : ViewModel() {
     val ui = MutableStateFlow(ExploreUi())
-    val bannerUnit = ads.bannerUnitId
-    val showAds = combine(ads.ready, sessions.session) { r, s -> r && !s.isPremium }.stateIn(viewModelScope, SharingStarted.Eagerly, false)
     private var cursor: DocumentSnapshot? = null
 
     init { refresh(); viewModelScope.launch { ui.update { it.copy(featured = quizzes.quizOfTheWeek()) } } }
@@ -97,7 +92,6 @@ private val reasons = listOf("Bullying or harassment", "Hate or abuse", "Sexual 
 @Composable
 fun ExploreScreen(n: Navigator, vm: ExploreViewModel = hiltViewModel()) {
     val ui by vm.ui.collectAsState()
-    val showAds by vm.showAds.collectAsState()
     val context = LocalContext.current
     var reporting by remember { mutableStateOf<PublishedQuiz?>(null) }
     val snackbar = remember { SnackbarHostState() }
@@ -131,7 +125,6 @@ fun ExploreScreen(n: Navigator, vm: ExploreViewModel = hiltViewModel()) {
                     }
                 }
             }
-            item { AdBanner(vm.bannerUnit, showAds, Modifier.padding(horizontal = 20.dp)) }
             when {
                 ui.loading -> item { SkeletonList(3) }
                 ui.error != null -> item { ErrorState(ui.error!!, vm::refresh) }

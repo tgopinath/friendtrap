@@ -1,6 +1,5 @@
 package com.gopinath.friendtrap.ui.screens.create
 
-import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -94,7 +93,6 @@ private fun StepDots(step: EditorStep) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SetupStep(ui: EditorUi, d: QuizDraft, vm: EditorViewModel, n: Navigator, modifier: Modifier) {
-    val activity = LocalContext.current as? Activity
     val coverPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { it?.let(vm::cover) }
     val shape = RoundedCornerShape(16.dp)
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -129,8 +127,8 @@ private fun SetupStep(ui: EditorUi, d: QuizDraft, vm: EditorViewModel, n: Naviga
                             else if (d.theme == t) Icon(Icons.Rounded.Check, "Selected", tint = Color.White)
                         }
                         Text(t.label, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        if (!usable) TextButton(onClick = { if (activity != null && ui.rewardedAvailable) vm.unlockThemeWithAd(activity, t) else n.to(Premium) },
-                            contentPadding = PaddingValues(0.dp)) { Text(if (ui.rewardedAvailable) "Watch ad" else "Premium", style = MaterialTheme.typography.labelSmall) }
+                        if (!usable) TextButton(onClick = { n.to(Premium) },
+                            contentPadding = PaddingValues(0.dp)) { Text("Premium", style = MaterialTheme.typography.labelSmall) }
                     }
                 }
             }
