@@ -28,3 +28,4 @@ import kotlinx.serialization.Serializable
 @Serializable data object Settings
 @Serializable data object EditProfile
 @Serializable data object Premium
+@Serializable data object PassAndPlay

@@ -85,6 +85,7 @@ fun AuthScreen(n: Navigator, reason: String?, vm: AuthViewModel = hiltViewModel(
             Text("Just here to play a friend's quiz? Open their link. You never need an account to play.",
                 style = MaterialTheme.typography.bodyMedium, color = Ft.colors.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             TextButton(onClick = vm::guest, enabled = !ui.loading, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("Look around as a guest") }
+            TextButton(onClick = { n.to(com.gopinath.friendtrap.ui.navigation.PassAndPlay) }, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("No internet? Play two players on this phone") }
             Spacer(Modifier.navigationBarsPadding())
         }
     }

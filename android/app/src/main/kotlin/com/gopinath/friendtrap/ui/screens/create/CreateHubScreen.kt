@@ -54,8 +54,11 @@ fun CreateHubScreen(n: Navigator, vm: CreateHubViewModel = hiltViewModel()) {
     if (ui.loading) { SkeletonList(); return }
     if (ui.session?.isRegistered != true) {
         Box(Modifier.fillMaxSize().statusBarsPadding(), contentAlignment = Alignment.Center) {
-            EmptyState("✨", "Make your own FriendTrap", "Create a free account to build a quiz about yourself and share it with friends.",
-                actionText = "Create free account", onAction = { n.to(Auth()) })
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                EmptyState("✨", "Make your own FriendTrap", "Create a free account to build a quiz about yourself and share it with friends.",
+                    actionText = "Create free account", onAction = { n.to(Auth()) })
+                TextButton(onClick = { n.to(PassAndPlay) }) { Text("Or play two players on this phone, no internet needed") }
+            }
         }
         return
     }
@@ -79,6 +82,7 @@ fun CreateHubScreen(n: Navigator, vm: CreateHubViewModel = hiltViewModel()) {
         item { MethodCard(Icons.Rounded.ContentCopy, "Customize an existing quiz", "Copy one of your quizzes and tweak it.", QuizThemeBrushes.brush("mint")) {
             if (ui.drafts.isNotEmpty()) pickCopy = true
         } }
+        item { MethodCard(Icons.Rounded.People, "Play on one phone", "Two players, pass the phone. Works without wifi.", QuizThemeBrushes.brush("sunset")) { n.to(PassAndPlay) } }
         if (ui.drafts.isNotEmpty()) item { SectionHeader("Your drafts & quizzes") }
         items(ui.drafts, key = { it.id }) { d ->
             FtCard(Modifier.fillMaxWidth(), onClick = { n.to(Editor(draftId = d.id)) }) {

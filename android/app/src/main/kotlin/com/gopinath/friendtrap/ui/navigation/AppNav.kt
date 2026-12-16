@@ -90,6 +90,7 @@ fun FriendTrapRoot(onNavController: (NavHostController) -> Unit, openNotificatio
         composable<Settings> { SettingsScreen(n) }
         composable<EditProfile> { EditProfileScreen(n) }
         composable<Premium> { PremiumScreen(n) }
+        composable<PassAndPlay> { com.gopinath.friendtrap.ui.screens.local.PassAndPlayScreen(n) }
     }
 }
 
