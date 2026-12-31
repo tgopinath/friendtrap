@@ -39,6 +39,13 @@ class AuthViewModel @Inject constructor(private val auth: AuthRepository, privat
         run { auth.signInWithGoogle(activity) }
     }
 
+    /** Signs in someone who used Google here before, without asking again. New people still accept the terms first. */
+    fun autoGoogle(activity: Context) = viewModelScope.launch {
+        if (!googleConfigured || ui.value.loading) return@launch
+        val token = com.baniantree.signin.autoGoogleIdToken(activity, com.gopinath.friendtrap.BuildConfig.GOOGLE_WEB_CLIENT_ID, returningOnly = true)
+        if (token != null && !ui.value.loading) run { auth.signInWithGoogleToken(token) }
+    }
+
     fun submitEmail() {
         val s = ui.value
         if (!android.util.Patterns.EMAIL_ADDRESS.matcher(s.email.trim()).matches()) { ui.update { it.copy(error = "Enter a valid email address.") }; return }

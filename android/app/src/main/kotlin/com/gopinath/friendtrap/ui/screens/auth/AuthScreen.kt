@@ -36,6 +36,7 @@ import com.gopinath.friendtrap.ui.navigation.ProfileSetup
 fun AuthScreen(n: Navigator, reason: String?, vm: AuthViewModel = hiltViewModel()) {
     val ui by vm.ui.collectAsState()
     val context = LocalContext.current
+    LaunchedEffect(Unit) { vm.autoGoogle(context) }
     LaunchedEffect(ui.next) { when (ui.next) { "profile" -> n.replaceAll(ProfileSetup); "main" -> n.replaceAll(Main) } }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(rememberScrollState()).imePadding()) {

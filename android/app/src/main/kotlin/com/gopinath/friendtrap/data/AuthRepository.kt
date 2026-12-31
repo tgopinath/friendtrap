@@ -46,9 +46,13 @@ class AuthRepository @Inject constructor(private val auth: FirebaseAuth, private
         val response = CredentialManager.create(activityContext).getCredential(activityContext, GetCredentialRequest(listOf(option)))
         val cred = response.credential
         if (cred !is CustomCredential || cred.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) throw AppError.Invalid("Google sign-in returned no account.")
-        val idToken = GoogleIdTokenCredential.createFrom(cred.data).idToken
-        signInOrLink(GoogleAuthProvider.getCredential(idToken, null)).also { analytics.signUp("google") }
+        withGoogleToken(GoogleIdTokenCredential.createFrom(cred.data).idToken)
     }
+
+    suspend fun signInWithGoogleToken(idToken: String): Result<AuthUser> = appCall { withGoogleToken(idToken) }
+
+    private suspend fun withGoogleToken(idToken: String): AuthUser =
+        signInOrLink(GoogleAuthProvider.getCredential(idToken, null)).also { analytics.signUp("google") }
 
     suspend fun signInWithEmail(email: String, password: String): Result<AuthUser> = appCall {
         auth.signInWithEmailAndPassword(email.trim(), password).await().user!!.toAuthUser()
