@@ -1,5 +1,6 @@
 package com.gopinath.friendtrap.ui.common
 
+import com.baniantree.lang.tr
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -22,14 +23,14 @@ object Sharing {
 
     /** Sends text to one app, falling back to the system share sheet if it isn't installed. */
     fun shareText(context: Context, text: String, channel: ShareChannel) {
-        val base = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, text) }
+        val base = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, tr(text)) }
         val pkg = channel.pkg
         if (pkg != null) {
             try { context.startActivity(Intent(base).setPackage(pkg).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return }
             catch (_: ActivityNotFoundException) { if (channel == ShareChannel.WHATSAPP) runCatching {
                 context.startActivity(Intent(base).setPackage("com.whatsapp.w4b").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return } }
         }
-        context.startActivity(Intent.createChooser(base, "Share your FriendTrap").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(Intent.createChooser(base, tr("Share your FriendTrap")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     fun bitmapUri(context: Context, bitmap: Bitmap, name: String): Uri {
@@ -58,10 +59,10 @@ object Sharing {
     fun shareImage(context: Context, image: Bitmap, text: String, name: String = "friendtrap") {
         val uri = bitmapUri(context, image, name)
         val intent = Intent(Intent.ACTION_SEND).apply {
-            type = "image/png"; putExtra(Intent.EXTRA_STREAM, uri); putExtra(Intent.EXTRA_TEXT, text)
+            type = "image/png"; putExtra(Intent.EXTRA_STREAM, uri); putExtra(Intent.EXTRA_TEXT, tr(text))
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(intent, "Share").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(Intent.createChooser(intent, tr("Share")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     fun openUrl(context: Context, url: String) {

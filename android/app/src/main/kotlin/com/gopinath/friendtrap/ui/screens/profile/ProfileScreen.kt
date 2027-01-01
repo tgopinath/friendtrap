@@ -1,5 +1,9 @@
 package com.gopinath.friendtrap.ui.screens.profile
 
+import com.baniantree.lang.asTyped
+import com.baniantree.lang.tr
+import com.baniantree.lang.Text
+import com.baniantree.lang.Icon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -61,9 +65,9 @@ fun ProfileScreen(n: Navigator, vm: ProfileViewModel = hiltViewModel()) {
                     Spacer(Modifier.height(16.dp))
                     ProfileAvatar(p?.displayName ?: "Guest", p?.photoUrl, size = 96.dp, ring = Color.White, anonymous = p == null)
                     Spacer(Modifier.height(10.dp))
-                    Text(p?.displayName ?: "Guest", style = MaterialTheme.typography.headlineSmall, color = Color.White)
-                    if (p != null) Text("@${p.username}" + if (ui.session?.isPremium == true) "  ·  ✨ Premium" else "", style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.85f))
-                    if (!p?.bio.isNullOrBlank()) Text(p!!.bio, style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.92f), modifier = Modifier.padding(top = 6.dp))
+                    Text(asTyped(p?.displayName ?: tr("Guest")), style = MaterialTheme.typography.headlineSmall, color = Color.White)
+                    if (p != null) Text(asTyped("@${p.username}" + if (ui.session?.isPremium == true) "  ·  " + tr("✨ Premium") else ""), style = MaterialTheme.typography.labelLarge, color = Color.White.copy(alpha = 0.85f))
+                    if (!p?.bio.isNullOrBlank()) Text(asTyped(p!!.bio), style = MaterialTheme.typography.bodyMedium, color = Color.White.copy(alpha = 0.92f), modifier = Modifier.padding(top = 6.dp))
                     if (p != null) Text("Joined ${Format.date(p.createdAtMillis)}", style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.75f), modifier = Modifier.padding(top = 4.dp))
                     Spacer(Modifier.height(12.dp))
                     if (p != null) OutlinedButton(onClick = { n.to(EditProfile) }, colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),

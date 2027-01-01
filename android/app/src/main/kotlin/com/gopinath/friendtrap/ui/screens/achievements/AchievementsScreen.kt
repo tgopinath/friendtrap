@@ -1,5 +1,6 @@
 package com.gopinath.friendtrap.ui.screens.achievements
 
+import com.baniantree.lang.Text
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid

@@ -1,5 +1,6 @@
 package com.gopinath.friendtrap.service
 
+import com.baniantree.lang.tr
 import android.Manifest
 import android.app.PendingIntent
 import android.content.Intent
@@ -39,7 +40,7 @@ class FtMessagingService : FirebaseMessagingService() {
         val pi = PendingIntent.getActivity(this, title.hashCode(), intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val channel = if (message.data["type"] == "weekly") "friendtrap_weekly" else "friendtrap_activity"
         val n = NotificationCompat.Builder(this, channel).setSmallIcon(R.drawable.ic_notification).setColor(0xFF7657F6.toInt())
-            .setContentTitle(title).setContentText(body).setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setContentTitle(tr(title)).setContentText(tr(body)).setStyle(NotificationCompat.BigTextStyle().bigText(tr(body)))
             .setAutoCancel(true).setContentIntent(pi).build()
         NotificationManagerCompat.from(this).notify(message.messageId?.hashCode() ?: title.hashCode(), n)
     }

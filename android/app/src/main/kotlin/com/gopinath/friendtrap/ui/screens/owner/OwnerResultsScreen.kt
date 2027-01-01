@@ -1,5 +1,9 @@
 package com.gopinath.friendtrap.ui.screens.owner
 
+import com.baniantree.lang.asTyped
+import com.baniantree.lang.Text
+import com.baniantree.lang.Icon
+import com.baniantree.lang.tr
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -105,7 +109,7 @@ fun OwnerResultsScreen(n: Navigator, vm: OwnerResultsViewModel = hiltViewModel()
     val context = LocalContext.current
     var menuFor by remember { mutableStateOf<Attempt?>(null) }
     var confirm by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
-    LaunchedEffect(ui.message) { ui.message?.let { snackbar.showSnackbar(it); vm.consume() } }
+    LaunchedEffect(ui.message) { ui.message?.let { snackbar.showSnackbar(tr(it)); vm.consume() } }
     val q = ui.quiz
 
     FtScreen("Results", onBack = n::back, snackbar = snackbar, actions = {
@@ -157,7 +161,7 @@ fun OwnerResultsScreen(n: Navigator, vm: OwnerResultsViewModel = hiltViewModel()
                         ProfileAvatar(a.participantName, a.participantPhoto, size = 44.dp, anonymous = a.isAnonymous)
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
-                            Text((if (a.isAnonymous) "Anonymous 🎭" else a.participantName) + if (a.hiddenByOwner) " · hidden" else "", style = MaterialTheme.typography.titleSmall)
+                            Text(asTyped((if (a.isAnonymous) tr("Anonymous 🎭") else a.participantName) + if (a.hiddenByOwner) " · " + tr("hidden") else ""), style = MaterialTheme.typography.titleSmall)
                             Text("${a.correctAnswers}/${a.totalQuestions} correct · ${Format.duration(a.durationSec)} · ${Format.relative(a.completedAtMillis)}",
                                 style = MaterialTheme.typography.bodySmall, color = Ft.colors.muted)
                         }

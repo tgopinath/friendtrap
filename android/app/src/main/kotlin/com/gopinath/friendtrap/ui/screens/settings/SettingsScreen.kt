@@ -1,5 +1,10 @@
 package com.gopinath.friendtrap.ui.screens.settings
 
+import com.baniantree.lang.asTyped
+import com.baniantree.lang.LanguageRow
+import com.baniantree.lang.Text
+import com.baniantree.lang.Icon
+import com.baniantree.lang.tr
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -62,7 +67,7 @@ fun SettingsScreen(n: Navigator, vm: SettingsViewModel = hiltViewModel()) {
     val snackbar = remember { SnackbarHostState() }
     var confirmDelete by remember { mutableStateOf(false) }
     var confirmLogout by remember { mutableStateOf(false) }
-    LaunchedEffect(msg) { msg?.let { snackbar.showSnackbar(it); vm.message.value = null } }
+    LaunchedEffect(msg) { msg?.let { snackbar.showSnackbar(tr(it)); vm.message.value = null } }
     val registered = session.isRegistered
 
     FtScreen("Settings", onBack = n::back, snackbar = snackbar) { pad ->
@@ -96,7 +101,7 @@ fun SettingsScreen(n: Navigator, vm: SettingsViewModel = hiltViewModel()) {
                         if (blocked.isEmpty()) Text("Nobody blocked. You can block someone from your quiz results.", style = MaterialTheme.typography.bodySmall, color = Ft.colors.muted, modifier = Modifier.padding(12.dp))
                         blocked.forEach { b ->
                             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Text(b.displayName, Modifier.weight(1f)); TextButton(onClick = { vm.unblock(b.uid) }) { Text("Unblock") }
+                                Text(asTyped(b.displayName), Modifier.weight(1f)); TextButton(onClick = { vm.unblock(b.uid) }) { Text("Unblock") }
                             }
                         }
                     }
@@ -104,6 +109,7 @@ fun SettingsScreen(n: Navigator, vm: SettingsViewModel = hiltViewModel()) {
             }
             item {
                 Group("Help") {
+                    LanguageRow(Modifier.padding(horizontal = 16.dp))
                     Row2(Icons.Rounded.HelpOutline, "Help and support") { Sharing.email(context, BuildConfig.SUPPORT_EMAIL, "FriendTrap help") }
                     Row2(Icons.Rounded.Description, "Terms and conditions") { Sharing.openUrl(context, "https://${BuildConfig.LINK_HOST}/terms") }
                     Row2(Icons.Rounded.PrivacyTip, "Privacy policy") { Sharing.openUrl(context, "https://${BuildConfig.LINK_HOST}/privacy") }

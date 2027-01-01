@@ -1,5 +1,8 @@
 package com.gopinath.friendtrap.designsystem.components
 
+import com.baniantree.lang.Text
+import com.baniantree.lang.Icon
+import com.baniantree.lang.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -37,7 +40,7 @@ fun FtBottomNavigation(items: List<NavItem>, selectedRoute: String?, createRoute
                             Modifier.size(58.dp).offset(y = (-10).dp).shadow(14.dp, CircleShape, spotColor = MaterialTheme.colorScheme.primary)
                                 .clip(CircleShape).background(Ft.colors.heroGradient)
                                 .clickable(role = Role.Tab) { onSelect(item.route) }
-                                .semantics { contentDescription = item.label },
+                                .semantics { contentDescription = tr(item.label) },
                             contentAlignment = Alignment.Center,
                         ) { Icon(Icons.Rounded.Add, null, tint = Color.White, modifier = Modifier.size(30.dp)) }
                     }

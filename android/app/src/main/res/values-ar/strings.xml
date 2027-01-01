@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">إلى أي مدى يعرفك أصدقاؤك حقاً؟</string>
+    <string name="channel_activity">نشاط الاختبار</string>
+    <string name="channel_activity_desc">عندما يكمل أصدقاؤك اختباراتك، شاهد الدرجات الكاملة والإنجازات</string>
+    <string name="channel_weekly">لوحة الصدارة الأسبوعية</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_explore">استكشاف</string>
+    <string name="nav_create">إنشاء</string>
+    <string name="nav_leaderboard">لوحة الصدارة</string>
+    <string name="nav_profile">الملف الشخصي</string>
+</resources>

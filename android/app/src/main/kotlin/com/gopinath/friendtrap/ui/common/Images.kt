@@ -1,5 +1,6 @@
 package com.gopinath.friendtrap.ui.common
 
+import com.baniantree.lang.tr
 import android.graphics.*
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
@@ -27,8 +28,10 @@ object CardRenderer {
 
     private fun wrap(canvas: Canvas, text: String, x: Float, y: Float, maxWidth: Float, p: Paint, lineHeight: Float): Float {
         var line = ""; var cy = y
-        text.split(" ").forEach { word ->
-            val test = if (line.isEmpty()) word else "$line $word"
+        // Chinese and Japanese have no spaces, so they wrap between any two characters.
+        val cjk = text.any { it in '\u3040'..'\u9fff' }
+        (if (cjk) text.map { it.toString() } else text.split(" ")).forEach { word ->
+            val test = if (line.isEmpty()) word else if (cjk) line + word else "$line $word"
             if (p.measureText(test) > maxWidth && line.isNotEmpty()) { canvas.drawText(line, x, cy, p); cy += lineHeight; line = word } else line = test
         }
         if (line.isNotEmpty()) { canvas.drawText(line, x, cy, p); cy += lineHeight }
@@ -43,7 +46,7 @@ object CardRenderer {
         val cx = w / 2f
         var y = if (story) 260f else 120f
         c.drawText("FriendTrap", cx, y, paint(64f)); y += 70f
-        c.drawText("How well do your friends really know you?", cx, y, paint(34f, false, 0xDDFFFFFF.toInt()))
+        c.drawText(tr("How well do your friends really know you?"), cx, y, paint(34f, false, 0xDDFFFFFF.toInt()))
         y += if (story) 160f else 60f
         val r = if (story) 260f else 190f
         val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 44f; strokeCap = Paint.Cap.ROUND; color = 0x40FFFFFF }
@@ -52,9 +55,9 @@ object CardRenderer {
         ring.color = 0xFFFFC857.toInt(); c.drawArc(oval, -90f, 360f * score / 100f, false, ring)
         c.drawText("$score%", cx, y + r + 40f, paint(if (story) 150f else 110f))
         y += 2 * r + 120f
-        y = wrap(c, headline, cx, y, w - 160f, paint(if (story) 64f else 52f), if (story) 80f else 64f)
+        y = wrap(c, tr(headline), cx, y, w - 160f, paint(if (story) 64f else 52f), if (story) 80f else 64f)
         y += 20f
-        c.drawText(categoryLabel, cx, y, paint(44f, false)); y += if (story) 140f else 80f
+        c.drawText(tr(categoryLabel), cx, y, paint(44f, false)); y += if (story) 140f else 80f
         val pill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x33FFFFFF }
         val lp = paint(36f)
         val lw = lp.measureText(link) + 80f
@@ -71,7 +74,7 @@ object CardRenderer {
         val cx = w / 2f
         c.drawText("FriendTrap", cx, 260f, paint(64f))
         var y = 520f
-        y = wrap(c, "Think you know $ownerName? 😏", cx, y, w - 160f, paint(80f), 96f)
+        y = wrap(c, tr("Think you know $ownerName? 😏"), cx, y, w - 160f, paint(80f), 96f)
         y = wrap(c, quizTitle, cx, y + 20f, w - 200f, paint(48f, false), 60f)
         if (qr != null) {
             val s = 560
@@ -80,7 +83,7 @@ object CardRenderer {
             c.drawBitmap(Bitmap.createScaledBitmap(qr, s, s, false), left, top, null)
             y = top + s + 140f
         }
-        c.drawText("Take the challenge:", cx, y, paint(40f, false)); y += 70f
+        c.drawText(tr("Take the challenge:"), cx, y, paint(40f, false)); y += 70f
         c.drawText(link, cx, y, paint(40f))
         return bmp
     }

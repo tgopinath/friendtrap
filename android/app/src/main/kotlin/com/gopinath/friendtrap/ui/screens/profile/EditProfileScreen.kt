@@ -1,5 +1,6 @@
 package com.gopinath.friendtrap.ui.screens.profile
 
+import com.baniantree.lang.Text
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest

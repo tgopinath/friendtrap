@@ -1,5 +1,6 @@
 package com.gopinath.friendtrap.ui.screens.settings
 
+import com.baniantree.lang.Text
 import android.app.Activity
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*

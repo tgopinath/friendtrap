@@ -1,5 +1,6 @@
 package com.gopinath.friendtrap.designsystem.components
 
+import com.baniantree.lang.tr
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -9,7 +10,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.baniantree.lang.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,7 +35,7 @@ fun ScoreRing(score: Int, modifier: Modifier = Modifier, size: Dp = 180.dp, stro
     LaunchedEffect(score) { if (animate) progress.animateTo(score / 100f, tween(1400, easing = FastOutSlowInEasing)) }
     val track = if (light) Color.White.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceVariant
     val shown = (progress.value * 100).toInt()
-    Box(modifier.size(size).semantics { contentDescription = "Friendship score $score percent" }, contentAlignment = Alignment.Center) {
+    Box(modifier.size(size).semantics { contentDescription = tr("Friendship score $score percent") }, contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val s = stroke.toPx()
             val arc = Size(this.size.width - s, this.size.height - s)

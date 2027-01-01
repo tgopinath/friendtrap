@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Seberapa baik teman-temanmu mengenalmu?</string>
+    <string name="channel_activity">Aktivitas kuis</string>
+    <string name="channel_activity_desc">Saat teman menyelesaikan kuis Anda, lihat skor sempurna dan pencapaiannya</string>
+    <string name="channel_weekly">Papan peringkat mingguan</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_explore">Jelajahi</string>
+    <string name="nav_create">Buat</string>
+    <string name="nav_leaderboard">Papan Peringkat</string>
+    <string name="nav_profile">Profil</string>
+</resources>

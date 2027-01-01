@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">友達は本当にあなたのことを知っていますか？</string>
+    <string name="channel_activity">クイズ活動</string>
+    <string name="channel_activity_desc">友達がクイズに回答したら、満点やマイルストーンをチェック</string>
+    <string name="channel_weekly">週間リーダーボード</string>
+    <string name="nav_home">ホーム</string>
+    <string name="nav_explore">探索</string>
+    <string name="nav_create">作成</string>
+    <string name="nav_leaderboard">リーダーボード</string>
+    <string name="nav_profile">プロフィール</string>
+</resources>

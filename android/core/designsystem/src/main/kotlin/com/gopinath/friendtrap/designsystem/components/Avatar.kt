@@ -1,12 +1,13 @@
 package com.gopinath.friendtrap.designsystem.components
 
+import com.baniantree.lang.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.baniantree.lang.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,7 +31,7 @@ private val avatarGradients = listOf(
 fun ProfileAvatar(name: String, photoUrl: String?, modifier: Modifier = Modifier, size: Dp = 44.dp, anonymous: Boolean = false, ring: Color? = null) {
     val base = modifier.size(size).clip(CircleShape).let { if (ring != null) it.border(3.dp, ring, CircleShape) else it }
     if (!anonymous && !photoUrl.isNullOrBlank()) {
-        AsyncImage(model = photoUrl, contentDescription = "$name's photo", contentScale = ContentScale.Crop, modifier = base.background(MaterialTheme.colorScheme.surfaceVariant))
+        AsyncImage(model = photoUrl, contentDescription = tr("$name's photo"), contentScale = ContentScale.Crop, modifier = base.background(MaterialTheme.colorScheme.surfaceVariant))
         return
     }
     val colors = avatarGradients[(name.hashCode() and 0x7fffffff) % avatarGradients.size]

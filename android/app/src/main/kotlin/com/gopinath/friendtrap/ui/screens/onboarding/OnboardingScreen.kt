@@ -1,5 +1,6 @@
 package com.gopinath.friendtrap.ui.screens.onboarding
 
+import com.baniantree.lang.tr
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -8,7 +9,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import com.baniantree.lang.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -64,7 +65,7 @@ fun OnboardingScreen(onDone: () -> Unit, vm: OnboardingViewModel = hiltViewModel
                 Text(s.body, style = MaterialTheme.typography.bodyLarge, color = Ft.colors.muted, textAlign = TextAlign.Center)
             }
         }
-        Row(Modifier.fillMaxWidth().padding(vertical = 16.dp).semantics { contentDescription = "Page ${pager.currentPage + 1} of ${slides.size}" },
+        Row(Modifier.fillMaxWidth().padding(vertical = 16.dp).semantics { contentDescription = tr("Page ${pager.currentPage + 1} of ${slides.size}") },
             horizontalArrangement = Arrangement.Center) {
             repeat(slides.size) { i ->
                 val w by animateDpAsState(if (i == pager.currentPage) 28.dp else 8.dp, label = "dot")

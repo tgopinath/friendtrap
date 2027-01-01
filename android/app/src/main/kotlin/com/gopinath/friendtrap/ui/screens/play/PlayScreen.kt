@@ -1,5 +1,7 @@
 package com.gopinath.friendtrap.ui.screens.play
 
+import com.baniantree.lang.Text
+import com.baniantree.lang.tr
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
@@ -40,7 +42,7 @@ fun PlayScreen(n: Navigator, vm: PlayViewModel = hiltViewModel()) {
     val ui by vm.ui.collectAsState()
     val snackbar = remember { SnackbarHostState() }
     var confirmExit by remember { mutableStateOf(false) }
-    LaunchedEffect(ui.message) { ui.message?.let { snackbar.showSnackbar(it); vm.consumeMessage() } }
+    LaunchedEffect(ui.message) { ui.message?.let { snackbar.showSnackbar(tr(it)); vm.consumeMessage() } }
 
     val inProgress = ui.phase == PlayPhase.QUESTION && !ui.ownerPreview && ui.answers.isNotEmpty()
     fun exit() { if (inProgress) confirmExit = true else vm.leave { n.back() } }

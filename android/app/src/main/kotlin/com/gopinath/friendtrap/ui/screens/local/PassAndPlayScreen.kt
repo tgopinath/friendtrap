@@ -1,5 +1,7 @@
 package com.gopinath.friendtrap.ui.screens.local
 
+import com.baniantree.lang.Text
+import com.baniantree.lang.Icon
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*

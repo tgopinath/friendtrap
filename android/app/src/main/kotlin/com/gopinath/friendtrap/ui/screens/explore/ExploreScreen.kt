@@ -1,5 +1,8 @@
 package com.gopinath.friendtrap.ui.screens.explore
 
+import com.baniantree.lang.Text
+import com.baniantree.lang.Icon
+import com.baniantree.lang.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -95,7 +98,7 @@ fun ExploreScreen(n: Navigator, vm: ExploreViewModel = hiltViewModel()) {
     val context = LocalContext.current
     var reporting by remember { mutableStateOf<PublishedQuiz?>(null) }
     val snackbar = remember { SnackbarHostState() }
-    LaunchedEffect(ui.message) { ui.message?.let { snackbar.showSnackbar(it); vm.consume() } }
+    LaunchedEffect(ui.message) { ui.message?.let { snackbar.showSnackbar(tr(it)); vm.consume() } }
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).statusBarsPadding(), contentPadding = PaddingValues(bottom = 24.dp)) {

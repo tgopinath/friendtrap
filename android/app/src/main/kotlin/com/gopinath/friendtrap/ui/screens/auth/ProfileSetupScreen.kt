@@ -1,5 +1,7 @@
 package com.gopinath.friendtrap.ui.screens.auth
 
+import com.baniantree.lang.Text
+import com.baniantree.lang.Icon
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest

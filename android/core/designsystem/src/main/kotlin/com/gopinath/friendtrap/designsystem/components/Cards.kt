@@ -1,5 +1,7 @@
 package com.gopinath.friendtrap.designsystem.components
 
+import com.baniantree.lang.Text
+import com.baniantree.lang.Icon
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke

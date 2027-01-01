@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Насколько хорошо ваши друзья вас знают?</string>
+    <string name="channel_activity">Активность квиза</string>
+    <string name="channel_activity_desc">Когда друзья проходят ваши тесты, смотрите идеальные результаты и достижения</string>
+    <string name="channel_weekly">Недельный лидерборд</string>
+    <string name="nav_home">Главная</string>
+    <string name="nav_explore">Обзор</string>
+    <string name="nav_create">Создать</string>
+    <string name="nav_leaderboard">Таблица лидеров</string>
+    <string name="nav_profile">Профиль</string>
+</resources>

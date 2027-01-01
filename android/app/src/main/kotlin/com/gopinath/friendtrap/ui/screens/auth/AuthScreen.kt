@@ -1,5 +1,7 @@
 package com.gopinath.friendtrap.ui.screens.auth
 
+import com.baniantree.lang.Text
+import com.baniantree.lang.Icon
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState

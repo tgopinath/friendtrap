@@ -1,5 +1,6 @@
 package com.gopinath.friendtrap.ui.screens.owner
 
+import com.baniantree.lang.Text
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed

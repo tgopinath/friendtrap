@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">Vos amis vous connaissent-ils vraiment ?</string>
+    <string name="channel_activity">Activité de quiz</string>
+    <string name="channel_activity_desc">Quand tes amis terminent tes quiz, vois les scores parfaits et les étapes</string>
+    <string name="channel_weekly">Classement hebdo</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_explore">Explorer</string>
+    <string name="nav_create">Créer</string>
+    <string name="nav_leaderboard">Classement</string>
+    <string name="nav_profile">Profil</string>
+</resources>

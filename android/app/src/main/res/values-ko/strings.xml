@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">친구들이 당신을 정말 잘 알고 있을까요?</string>
+    <string name="channel_activity">퀴즈 활동</string>
+    <string name="channel_activity_desc">친구가 퀴즈를 완료하면 만점과 마일스톤을 확인하세요</string>
+    <string name="channel_weekly">주간 리더보드</string>
+    <string name="nav_home">홈</string>
+    <string name="nav_explore">탐색</string>
+    <string name="nav_create">만들기</string>
+    <string name="nav_leaderboard">리더보드</string>
+    <string name="nav_profile">프로필</string>
+</resources>

@@ -1,5 +1,6 @@
 package com.gopinath.friendtrap.designsystem.components
 
+import com.baniantree.lang.Text
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*

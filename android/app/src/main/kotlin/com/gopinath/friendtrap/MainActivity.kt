@@ -1,5 +1,6 @@
 package com.gopinath.friendtrap
 
+import com.baniantree.lang.KeepLayout
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -21,10 +22,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             FriendTrapTheme {
-                FriendTrapRoot(
-                    onNavController = { navController = it },
-                    openNotifications = intent?.getBooleanExtra(EXTRA_OPEN_NOTIFICATIONS, false) == true,
-                )
+                KeepLayout {
+                    FriendTrapRoot(
+                        onNavController = { navController = it },
+                        openNotifications = intent?.getBooleanExtra(EXTRA_OPEN_NOTIFICATIONS, false) == true,
+                    )
+                }
             }
         }
     }

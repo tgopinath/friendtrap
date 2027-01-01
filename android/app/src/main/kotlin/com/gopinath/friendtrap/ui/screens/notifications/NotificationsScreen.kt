@@ -1,5 +1,6 @@
 package com.gopinath.friendtrap.ui.screens.notifications
 
+import com.baniantree.lang.Text
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*

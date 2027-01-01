@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tagline">你的朋友们真的了解你吗？</string>
+    <string name="channel_activity">测验活动</string>
+    <string name="channel_activity_desc">当好友完成你的测验，查看满分和里程碑</string>
+    <string name="channel_weekly">每周排行榜</string>
+    <string name="nav_home">首页</string>
+    <string name="nav_explore">探索</string>
+    <string name="nav_create">创建</string>
+    <string name="nav_leaderboard">排行榜</string>
+    <string name="nav_profile">个人资料</string>
+</resources>

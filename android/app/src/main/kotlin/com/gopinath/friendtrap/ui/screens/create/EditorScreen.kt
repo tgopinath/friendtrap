@@ -1,5 +1,8 @@
 package com.gopinath.friendtrap.ui.screens.create
 
+import com.baniantree.lang.Text
+import com.baniantree.lang.Icon
+import com.baniantree.lang.tr
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -47,7 +50,7 @@ private val optionLabels = listOf("A", "B", "C", "D")
 fun EditorScreen(n: Navigator, vm: EditorViewModel = hiltViewModel()) {
     val ui by vm.ui.collectAsState()
     val snackbar = remember { SnackbarHostState() }
-    LaunchedEffect(ui.message) { ui.message?.let { snackbar.showSnackbar(it); vm.consumeMessage() } }
+    LaunchedEffect(ui.message) { ui.message?.let { snackbar.showSnackbar(tr(it)); vm.consumeMessage() } }
     LaunchedEffect(ui.published) { ui.published?.let { n.toPublishedReplacingEditor(Published(it.quizId, it.slug, it.accessKey)) } }
     val d = ui.draft
 

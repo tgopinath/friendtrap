@@ -1,5 +1,8 @@
 package com.gopinath.friendtrap.designsystem.components
 
+import com.baniantree.lang.Text
+import com.baniantree.lang.Icon
+import com.baniantree.lang.tr
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -82,7 +85,7 @@ fun SecondaryButton(
 fun RoundActionButton(label: String, icon: ImageVector, background: Color, onClick: () -> Unit, modifier: Modifier = Modifier, contentColor: Color = Color.White) {
     Column(modifier.clip(RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(56.dp).clip(RoundedCornerShape(50)).background(background), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = label, tint = contentColor)
+            Icon(icon, contentDescription = tr(label), tint = contentColor)
         }
         Spacer(Modifier.height(6.dp))
         Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurface)

@@ -1,5 +1,7 @@
 package com.gopinath.friendtrap.ui.common
 
+import com.baniantree.lang.Text
+import com.baniantree.lang.Icon
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
